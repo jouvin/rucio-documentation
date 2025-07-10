@@ -363,7 +363,7 @@ relevant information. Example of such dictionary (for multiple IdPs) follows:
 
 ```json
 {
-    "<IdP nickname>": {
+    "<OIDC_IdP_nickname>": {
 
         "issuer": "https://<issuer_server_name>",
 
@@ -375,9 +375,6 @@ relevant information. Example of such dictionary (for multiple IdPs) follows:
         "client_id": "<C1_client_id>",
         "client_secret": "<C1_client_secret>",
 
-        # this is not really needed for the OIDC functionality
-        # but it is suggested to store it anyway as it is required
-        # to edit the client in INDIGO IAM
         "registration_access_token": "<C1_client_RAT_string>",
 
         "SCIM": {
@@ -407,9 +404,13 @@ relevant information. Example of such dictionary (for multiple IdPs) follows:
         }
     },
 
-    "xdc": { ... },
+    "xdc": { ... }
 }
 ```
+
+_Note:`registration_access_token` in the OIDC IdP parameters is not
+really needed for the OIDC functionality but it is suggested to store
+it anyway as it is required to edit the client in INDIGO IAM_
 
 After this is done, please make sure your `rucio.cfg` file contains the
 following section:
